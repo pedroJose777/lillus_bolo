@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Painel – Doce Encanto</title>
+<style>
+:root{--bg:#fff6f8;--card:#fff;--ink:#3b1f2b;--mut:#7d5d69;--acc:#c2185b;--line:#f0d3dc}
+@media (prefers-color-scheme:dark){:root{--bg:#241119;--card:#33192a;--ink:#fbe9ef;--mut:#c9a5b3;--acc:#ff6fa5;--line:#4d2b3d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}h1,h2{margin:.4em 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+input,select,textarea{width:100%;padding:10px;margin:4px 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=checkbox]{width:auto}label{font-weight:700;font-size:.9rem}
+button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:700 .9rem system-ui;cursor:pointer}
+button.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}nav button.on{background:var(--acc);color:#fff}nav button{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.r{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.r:last-child{border:0}
+.r img{width:48px;height:48px;object-fit:cover;border-radius:8px}small,.m{color:var(--mut)}.off{opacity:.5}
+</style></head><body><main>
+<h1>Painel – Doce Encanto</h1>
+<section id="login" class="box" style="display:none"><label>Senha</label><input id="senha" type="password" autocomplete="current-password"><button id="entrar">Entrar</button> <small id="lerr"></small></section>
+<section id="app" style="display:none">
+<nav><button id="b-produtos">Produtos</button><button id="b-pedidos">Pedidos</button><button id="b-config">Configurações</button><button class="g" id="sair">Sair</button></nav>
+<div id="t-produtos"><button id="novo">+ Novo produto</button>
+ <div id="form" class="box" style="display:none">
+  <label>Categoria</label><select id="f-cat"><option value="bolo">Bolo (preço por kg)</option><option value="kit">Kit (preço fechado)</option><option value="salgado">Salgado (preço por unidade)</option><option value="doce">Doce (preço por unidade)</option></select>
+  <label>Nome</label><input id="f-nome" maxlength="80">
+  <label>Sabor / tipo (aparece ao tocar na imagem)</label><input id="f-sabor" maxlength="80">
+  <label>Descrição</label><textarea id="f-desc" rows="2" maxlength="300"></textarea>
+  <label>Preço (R$)</label><input id="f-preco" inputmode="decimal" placeholder="ex: 70,00">
+  <label>Horário inicial</label><input id="f-hora-inicio" type="time" value="08:00">
+  <label>Horário final</label><input id="f-hora-fim" type="time" value="20:00">
+  <div id="w-inclui"><label>O que vem no kit (um item por linha)</label><textarea id="f-inclui" rows="4"></textarea></div>
+  <label>Foto (JPG, PNG ou WEBP até 3 MB)</label><input id="f-foto" type="file" accept="image/jpeg,image/png,image/webp">
+  <div id="prev"></div>
+  <label><input id="f-ativo" type="checkbox" checked> Visível no site</label><br><br>
+  <button id="salvar">Salvar</button> <button class="g" id="cancelar">Cancelar</button> <small id="ferr"></small>
+ </div><div id="lista" class="box"></div></div>
+<div id="t-pedidos" style="display:none"><div id="peds"></div></div>
+<div id="t-config" style="display:none" class="box"><label>Nome da loja</label><input id="c-loja"><label>WhatsApp da dona (55 + DDD + número, só dígitos)</label><input id="c-zap" inputmode="numeric"><button id="c-salvar">Salvar</button> <small id="cerr"></small></div>
+</section></main><script src="admin.js"></script></body></html>

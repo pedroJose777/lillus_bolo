@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doce Encanto – Bolos, kits, salgados e doces</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><span class="logo">Doce Encanto</span><button class="cartbtn" id="open">Carrinho (<span id="cnt">0</span>)</button></header>
+<section class="hero">
+  <h1>Tudo para a sua festa, feito com carinho.</h1>
+  <p>Bolos por quilo, kits prontos, salgados e doces por unidade. Reserve e finalize pelo WhatsApp.</p>
+</section>
+<nav class="tabs" id="tabs"></nav>
+<p class="note" id="note"></p>
+<main class="grid" id="grid"></main>
+<footer>Doce Encanto · Encomendas com 2 dias de antecedência · Atendimento pelo WhatsApp</footer>
+
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2>Seu carrinho</h2><button class="x" style="position:static" id="close" aria-label="Fechar">✕</button></div>
+  <div class="items" id="items"></div>
+  <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem"><span>Total</span><span id="total">R$ 0,00</span></div>
+  <label class="lb" for="nome">Seu nome *</label><input class="f" id="nome" placeholder="Seu nome" maxlength="80" autocomplete="name">
+  <label class="lb" for="data">Data desejada *</label><input class="f" id="data" type="date">
+  <label class="lb" for="hora">Horário desejado *</label><input class="f" id="hora" type="time">
+  <a class="fin" id="fin" href="#" aria-disabled="true">Finalizar no WhatsApp</a>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
